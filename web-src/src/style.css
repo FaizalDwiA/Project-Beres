@@ -229,6 +229,20 @@ nav.scrolled { box-shadow: var(--shadow-md); }
   transition: all 0.3s;
 }
 
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background: var(--amber);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background: var(--amber);
+}
+
 /* ===== HERO ===== */
 #hero {
   min-height: 100vh;

@@ -130,15 +130,24 @@ const mobileNav = document.getElementById('mobileNav');
 const mobileClose = document.getElementById('mobileClose');
 
 if (hamburger) {
-  hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open');
+  });
 }
 if (mobileClose) {
-  mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+  mobileClose.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    if (hamburger) hamburger.classList.remove('open');
+  });
 }
 
 window.closeMobileNav = function() {
   if (mobileNav) {
     mobileNav.classList.remove('open');
+  }
+  if (hamburger) {
+    hamburger.classList.remove('open');
   }
 };
 
