@@ -710,6 +710,9 @@ section { padding: 100px 5%; position: relative; }
   overflow: hidden;
   transition: all 0.4s ease;
   cursor: none;
+  text-decoration: none;
+  color: inherit;
+  display: block;
 }
 
 .service-card::before {
