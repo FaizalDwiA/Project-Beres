@@ -1,6 +1,55 @@
 import './style.css';
 
-// ===== CURSOR =====
+// ===== CURSOR PARTICLE TRAIL (PROGRAMMER STYLE) =====
+const canvas = document.getElementById('cursor-canvas');
+const ctx = canvas ? canvas.getContext('2d') : null;
+let particles = [];
+let lastX = 0, lastY = 0;
+
+const codeSymbols = [';', '{}', '</>', '=>', '1', '0', '++', '[]', '()', '&&', '||', '!=', '==='];
+
+function resizeCanvas() {
+  if (canvas) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+class CodeParticle {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    this.char = codeSymbols[Math.floor(Math.random() * codeSymbols.length)];
+    this.vx = (Math.random() - 0.5) * 1.2;
+    this.vy = Math.random() * 0.8 + 0.3; // float downwards
+    this.alpha = 1.0;
+    this.size = Math.floor(Math.random() * 4) + 12; // 12px to 15px
+    // Green or Blue to match brand colors
+    this.color = Math.random() > 0.4 ? '#10B981' : '#2563EB';
+  }
+
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.alpha -= 0.024; // fade rate
+  }
+
+  draw() {
+    if (!ctx) return;
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.font = `700 ${this.size}px 'DM Sans', monospace`;
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = this.color;
+    ctx.fillText(this.char, this.x, this.y);
+    ctx.restore();
+  }
+}
+
+// ===== CURSOR CONTROLS =====
 const dot = document.getElementById('cursor-dot');
 const ring = document.getElementById('cursor-ring');
 const cursorText = document.getElementById('cursor-text');
@@ -12,6 +61,16 @@ document.addEventListener('mousemove', e => {
   dot.style.top = my + 'px';
   cursorText.style.left = mx + 'px';
   cursorText.style.top = my + 'px';
+
+  // Spawn particle on distance threshold
+  const dx = mx - lastX;
+  const dy = my - lastY;
+  const dist = Math.sqrt(dx*dx + dy*dy);
+  if (dist > 8) {
+    particles.push(new CodeParticle(mx, my));
+    lastX = mx;
+    lastY = my;
+  }
 });
 
 function animateRing() {
@@ -19,6 +78,17 @@ function animateRing() {
   ry += (my - ry) * 0.12;
   ring.style.left = rx + 'px';
   ring.style.top = ry + 'px';
+
+  // Animate canvas particles
+  if (ctx) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    particles = particles.filter(p => p.alpha > 0);
+  }
+
   requestAnimationFrame(animateRing);
 }
 animateRing();
