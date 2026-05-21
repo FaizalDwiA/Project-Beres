@@ -1252,7 +1252,7 @@ section { padding: 100px 5%; position: relative; }
 
 /* ===== FOOTER ===== */
 footer {
-  background: var(--text);
+  background: #070A13;
   color: rgba(255,255,255,0.6);
   padding: 48px 5% 32px;
 }
